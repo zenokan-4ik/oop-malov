@@ -1,14 +1,24 @@
 CXX = g++
-CXXFLAGS = -std=c++11 -I.
-TARGET = task.exe
-SOURCES = main.cpp \
-		TVSet.cpp \
-		
+CXXFLAGS = -std=c++20 -I. -Isrc
+TARGET = tvset.exe
+TESTS = tests.exe
+
+SOURCES = Handler.cpp \
+			TVSet.cpp
+
+MAIN_SOURCES = $(SOURCES) main.cpp
+TEST_SOURCES = $(SOURCES) tests.cpp
 
 all: $(TARGET)
 
-$(TARGET): $(SOURCES)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SOURCES)
+$(TARGET): $(MAIN_SOURCES)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(MAIN_SOURCES)
+
+test: $(TESTS)
+	./$(TESTS)
+
+$(TESTS): $(TEST_SOURCES)
+	$(CXX) $(CXXFLAGS) -o $(TESTS) $(TEST_SOURCES)
 
 clean:
-	del $(TARGET) 2>nul || rm -f $(TARGET)
+	rm -f $(TARGET) $(TESTS)

@@ -5,17 +5,17 @@
 
 double CCircle::GetArea() const
 {
-    return CConst::PI * std::pow(this->m_radius, 2);
+    return MathConst::PI * std::pow(this->m_radius, 2);
 }
 
 double CCircle::GetPerimeter() const 
 {
-    return 2 * CConst::PI * this->m_radius;
+    return 2 * MathConst::PI * this->m_radius;
 }
 
 std::string CCircle::ToString() const
 {
-    return std::format(CConst::CIRCLE_FORMAT, this->m_center.ToString(), this->m_radius, this->GetArea(), this->GetPerimeter(), this->GetOutlineColor(), this->GetFillColor());
+    return std::format(Format::CIRCLE_FORMAT, this->m_center.ToString(), this->m_radius, this->GetArea(), this->GetPerimeter(), this->GetOutlineColor(), this->GetFillColor());
 }
 
 CPoint CCircle::GetCenter() const

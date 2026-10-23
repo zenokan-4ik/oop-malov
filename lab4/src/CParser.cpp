@@ -1,20 +1,31 @@
 #include "../headers/CParser.hpp"
-
 #include "../headers/CCircle.hpp"
 #include "../headers/CLineSegment.hpp"
 #include "../headers/CRectangle.hpp"
 #include "../headers/CTriangle.hpp"
-
 #include "../headers/IShape.hpp"
+#include "../headers/CConst.hpp"
+
 #include <vector>
 #include <sstream>
 #include <memory>
 #include <iostream>
 #include <cmath>
 #include <string>
+#include <unordered_map>
+#include <cstdint>
+
+using ParseFuncType = std::unique_ptr<IShape>(*)(std::stringstream&);
 
 void CParser::Parse(std::string line, std::vector<std::unique_ptr<IShape>>& shapes)
 {
+    static const std::unordered_map<std::string, ParseFuncType> parsers = {
+        {ShapeId::CIRCLE, ParseCircle},
+        {ShapeId::LINE_SEGMENT, ParseLineSegment},
+        {ShapeId::RECTANGLE, ParseRectangle},
+        {ShapeId::TRIANGLE, ParseTriangle}
+    };
+
     std::stringstream ss(line);
     std::string shapeType;
     
@@ -23,44 +34,37 @@ void CParser::Parse(std::string line, std::vector<std::unique_ptr<IShape>>& shap
         return;
     }
     
-    if (shapeType == "circle")
+    auto it = parsers.find(shapeType);
+    if (it != parsers.end())
     {
-        shapes.push_back(std::make_unique<CCircle>(ParseCircle(ss)));
+        shapes.push_back(it->second(ss));
     }
-    else if (shapeType == "line_segment")
+    else
     {
-        shapes.push_back(std::make_unique<CLineSegment>(ParseLineSegment(ss)));
-    }
-    else if (shapeType == "rectangle")
-    {
-        shapes.push_back(std::make_unique<CRectangle>(ParseRectangle(ss)));
-    }
-    else if (shapeType == "triangle")
-    {
-        shapes.push_back(std::make_unique<CTriangle>(ParseTriangle(ss)));
+        std::cerr << std::format(Errors::UNKNOWN_SHAPE_FORMAT, shapeType);
     }
 }
 
-CCircle CParser::ParseCircle(std::stringstream& ss)
+std::unique_ptr<IShape> CParser::ParseCircle(std::stringstream& ss)
 {
     uint32_t outlineColor, fillColor;
     double cx, cy, radius;
     
     ss >> std::hex >> outlineColor >> fillColor >> std::dec >> cx >> cy >> radius;
     
-    return CCircle(outlineColor, fillColor, CPoint(cx, cy), radius);
+    return std::make_unique<CCircle>(outlineColor, fillColor, CPoint(cx, cy), radius);
 }
 
-CLineSegment CParser::ParseLineSegment(std::stringstream& ss)
+std::unique_ptr<IShape> CParser::ParseLineSegment(std::stringstream& ss)
 {
     uint32_t outlineColor;
     double x1, y1, x2, y2;
     
     ss >> std::hex >> outlineColor >> std::dec >> x1 >> y1 >> x2 >> y2;
-    return CLineSegment(outlineColor, CPoint(x1, y1), CPoint(x2, y2));
+    return std::make_unique<CLineSegment>(outlineColor, CPoint(x1, y1), CPoint(x2, y2));
 }
 
-CRectangle CParser::ParseRectangle(std::stringstream& ss)
+std::unique_ptr<IShape> CParser::ParseRectangle(std::stringstream& ss)
 {
     uint32_t outlineColor, fillColor;
     double left, top, right, bottom;
@@ -73,15 +77,15 @@ CRectangle CParser::ParseRectangle(std::stringstream& ss)
     double width = std::abs(right - left);
     double height = std::abs(bottom - top);
     
-    return CRectangle(outlineColor, fillColor, leftTop, rightBottom, height, width);
+    return std::make_unique<CRectangle>(outlineColor, fillColor, leftTop, rightBottom, height, width);
 }
 
-CTriangle CParser::ParseTriangle(std::stringstream& ss)
+std::unique_ptr<IShape> CParser::ParseTriangle(std::stringstream& ss)
 {
     uint32_t outlineColor, fillColor;
     double x1, y1, x2, y2, x3, y3;
     
     ss >> std::hex >> outlineColor >> fillColor >> std::dec >> x1 >> y1 >> x2 >> y2 >> x3 >> y3;
     
-    return CTriangle(outlineColor, fillColor, CPoint(x1, y1), CPoint(x2, y2), CPoint(x3, y3));
+    return std::make_unique<CTriangle>(outlineColor, fillColor, CPoint(x1, y1), CPoint(x2, y2), CPoint(x3, y3));
 }

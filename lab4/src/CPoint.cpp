@@ -7,7 +7,7 @@
 
 std::string CPoint::ToString() const
 {
-    return std::format(CConst::POINT_FORMAT, this->x, this->y);
+    return std::format(Format::POINT_FORMAT, this->x, this->y);
 };
 
 double CPoint::GetDistance(const CPoint& other) const

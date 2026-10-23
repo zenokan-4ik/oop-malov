@@ -1,22 +1,20 @@
 #pragma once
 
-#include "../headers/CCircle.hpp"
-#include "../headers/CLineSegment.hpp"
-#include "../headers/CRectangle.hpp"
-#include "../headers/CTriangle.hpp"
-#include "../headers/IShape.hpp"
+#include "./IShape.hpp"
+
+#include <string>
 #include <vector>
 #include <memory>
 #include <sstream>
 
-class CParser
-{
+
+class CParser {
 public:
-    CParser() {};
     void Parse(std::string line, std::vector<std::unique_ptr<IShape>>& shapes);
+
 private:
-    CCircle ParseCircle(std::stringstream& ss);
-    CLineSegment ParseLineSegment(std::stringstream& ss);
-    CRectangle ParseRectangle(std::stringstream& ss);
-    CTriangle ParseTriangle(std::stringstream& ss);
+    static std::unique_ptr<IShape> ParseCircle(std::stringstream& ss);
+    static std::unique_ptr<IShape> ParseLineSegment(std::stringstream& ss);
+    static std::unique_ptr<IShape> ParseRectangle(std::stringstream& ss);
+    static std::unique_ptr<IShape> ParseTriangle(std::stringstream& ss);
 };
