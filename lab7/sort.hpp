@@ -1,15 +1,15 @@
 #pragma once
 
 template <typename T>
-void Sort2(T & first, T & second)
+void Sort2(T& first, T& second)
 {
     if (second < first)
     {
-        T buffer = first;
+        T temp = first;
         first = second;
-        second = buffer;
+        second = temp;
     }
 }
 
 template <>
-void Sort2<const char*>(const char* & first, const char* & second);
+void Sort2<const char*>(const char*& first, const char*& second);

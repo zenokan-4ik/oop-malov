@@ -1,5 +1,7 @@
 #include "CVector3D.h"
 
+#include <exception>
+
 const double EPSILON = 1e-9;
 
 CVector3D::CVector3D() : x(0.0), y(0.0), z(0.0) {}
@@ -69,6 +71,10 @@ CVector3D CVector3D::operator*(double scalar) const
 
 CVector3D CVector3D::operator/(double scalar) const
 {
+    if (scalar == 0)
+    {
+        throw std::invalid_argument("Scalar = 0");
+    }
     return CVector3D(x / scalar, y / scalar, z / scalar);
 }
 
@@ -83,6 +89,10 @@ CVector3D& CVector3D::operator*=(double scalar)
 
 CVector3D& CVector3D::operator/=(double scalar)
 {
+    if (scalar == 0)
+    {
+        throw std::invalid_argument("Scalar = 0");
+    }
     x /= scalar;
     y /= scalar;
     z /= scalar;
@@ -139,7 +149,7 @@ CVector3D Normalize(const CVector3D& v)
     return result;
 }
 
-// 6 (доп). Умножение скаляра на вектор
+// 6. Умножение скаляра на вектор
 CVector3D operator*(double scalar, const CVector3D& v)
 {
     return v * scalar;

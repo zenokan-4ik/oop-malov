@@ -26,17 +26,18 @@ namespace Error
     inline constexpr auto INVALID_COMMAND = "Invalid command\n";
 }
 
-class CommandHandler {
+class CommandHandler 
+{
 public:
     static void Process(TVSet& tv, const std::string& command);
 
 private:
-    using HandlerFunc = void (*)(TVSet& tv, const std::string& args);
+    using HandlerFunc = void(TVSet& tv, const std::string& args);
 
     static void HandleTurnOn(TVSet& tv, const std::string& args);
     static void HandleTurnOff(TVSet& tv, const std::string& args);
     static void HandleInfo(TVSet& tv, const std::string& args);
     static void HandleSelectChannel(TVSet& tv, const std::string& args);
 
-    static const std::unordered_map<std::string, HandlerFunc> s_handlers;
+    static const std::unordered_map<std::string, HandlerFunc> handlers;
 };

@@ -31,17 +31,17 @@ void App::Run()
 
     if (shapes.empty())
     {
-        std::cout << "No shapes were parsed." << std::endl;
+        std::cout << Text::WRONG_INPUT;
         return;
     }
 
     IShape* maxAreaShape = GetMaxArea(shapes);
     IShape* minPerimeterShape = GetMaxPerimeter(shapes);
 
-    std::cout << Text::MaxAreaOutput;
+    std::cout << Text::MAX_AREA_OUTPUT;
     std::cout << maxAreaShape->ToString() << std::endl;
 
-    std::cout << Text::MinPerimeterOutput;
+    std::cout << Text::MIN_PERIMETER_OUTPUT;
     std::cout << minPerimeterShape->ToString() << std::endl;
 }
 

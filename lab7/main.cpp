@@ -13,10 +13,10 @@ namespace Prompt
 
 namespace Label
 {
-    inline constexpr auto STD_STRING = "std::string:";
+    inline constexpr auto STRING = "string:";
     inline constexpr auto CONST_CHAR_PTR = "const char*:";
     inline constexpr auto FLOAT = "float:";
-    inline constexpr auto INT_X3 = "int (x3):";
+    inline constexpr auto INT = "int :";
 }
 
 namespace Format
@@ -53,7 +53,7 @@ int main()
     std::cout << Text::RESULTS;
 
     Sort2(s1, s2);
-    std::cout << std::format(Format::TWO_STRINGS, Label::STD_STRING, s1, s2);
+    std::cout << std::format(Format::TWO_STRINGS, Label::STRING, s1, s2);
 
     Sort2(p1, p2);
     std::cout << std::format(Format::TWO_STRINGS, Label::CONST_CHAR_PTR, std::string(p1), std::string(p2));
@@ -64,7 +64,7 @@ int main()
     Sort2(i1, i2);
     Sort2(i2, i3);
     Sort2(i1, i2);
-    std::cout << std::format(Format::THREE_NUMBERS, Label::INT_X3, i1, i2, i3);
+    std::cout << std::format(Format::THREE_NUMBERS, Label::INT, i1, i2, i3);
 
     return 0;
 }

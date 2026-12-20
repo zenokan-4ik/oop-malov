@@ -3,7 +3,7 @@ CXXFLAGS = -std=c++20 -I. -Isrc
 TARGET = sort.exe
 TESTS = tests.exe
 
-SOURCES = sort.cpp
+SOURCES = Sort.cpp
 
 MAIN_SOURCES = $(SOURCES) main.cpp
 TEST_SOURCES = $(SOURCES) tests.cpp

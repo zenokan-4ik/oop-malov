@@ -41,7 +41,7 @@ void CParser::Parse(std::string line, std::vector<std::unique_ptr<IShape>>& shap
     }
     else
     {
-        std::cerr << std::format(Errors::UNKNOWN_SHAPE_FORMAT, shapeType);
+        std::cerr << std::format(Error::UNKNOWN_SHAPE_FORMAT, shapeType);
     }
 }
 

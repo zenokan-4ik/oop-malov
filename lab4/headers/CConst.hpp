@@ -17,8 +17,9 @@ namespace Format
 namespace Text
 {
     inline constexpr auto GUIDE = "=== Shape Parser ===\ncircle <outline_color> <fill_color> <center_x> <center_y> <radius>\nline_segment <outline_color> <start_x> <start_y> <end_x> <end_y>\nrectangle <outline_color> <fill_color> <left> <top> <right> <bottom>\ntriangle <outline_color> <fill_color> <x1> <y1> <x2> <y2> <x3> <y3>\nType 'exit' to finish input.\n";
-    inline constexpr auto MaxAreaOutput = "\n=== Shape with max area ===\n";
-    inline constexpr auto MinPerimeterOutput = "\n=== Shape with min perimeter ===\n";
+    inline constexpr auto MAX_AREA_OUTPUT = "\n=== Shape with max area ===\n";
+    inline constexpr auto MIN_PERIMETER_OUTPUT = "\n=== Shape with min perimeter ===\n";
+    inline constexpr auto WRONG_INPUT = "No shape were parsed\n";
 };
 
 namespace KeyWord
@@ -34,7 +35,7 @@ namespace ShapeId
     inline constexpr auto TRIANGLE = "triangle";
 }
 
-namespace Errors
+namespace Error
 {
     inline constexpr auto UNKNOWN_SHAPE_FORMAT = "Unknown shape : {}\n";
 }

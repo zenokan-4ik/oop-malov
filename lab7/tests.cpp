@@ -1,5 +1,5 @@
 #define CATCH_CONFIG_MAIN
-#include "../catch.hpp"
+#include "catch.hpp"
 #include "sort.hpp"
 #include <string>
 #include <cstring>
@@ -50,7 +50,7 @@ TEST_CASE("Sort2: std::string", "[Sort2][string]")
     REQUIRE(d == "cat");
 }
 
-TEST_CASE("Sort2: const char* specialization", "[Sort2][const char*]")
+TEST_CASE("Sort2: const char*", "[Sort2][const char*]")
 {
     const char* a = "zebra";
     const char* b = "apple";
